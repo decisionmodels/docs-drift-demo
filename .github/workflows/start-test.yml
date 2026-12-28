@@ -1,0 +1,16 @@
+name: Start test
+on:
+  workflow_dispatch:
+    inputs:
+      ref: { description: Version of the Action, default: v1 }
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  docs-drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { repository: decisionmodels/docs-drift-guard, ref: "${{ inputs.ref }}", path: guard }
+      - uses: ./guard
+        with: { api-key: not-a-real-key, pull-request: 1, comment: 'false' }
