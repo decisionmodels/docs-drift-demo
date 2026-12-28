@@ -1,5 +1,5 @@
 export const plans = {
-  trialDays: 14,
-  requestsPerMinute: 600,
+  trialDays: 7,
+  requestsPerMinute: 300,
   pageSize: 100,
 };
